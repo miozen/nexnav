@@ -54,7 +54,7 @@ wrangler.jsonc           Worker、静态目录、KV 绑定与三环境配置
 
 在 **Workers & Pages → KV → Create a namespace** 创建一个 KV（本仓库生产配置复用既有 `Navix` KV）。把它的 ID 填入 `wrangler.jsonc` 顶层 `kv_namespaces` 的 `id` 字段。
 
-> 仓库已由 `miozen/Navix` 更名为 `miozen/nexnav`。为保护既有生产 Worker、自定义域名与 `SESSION_SECRET` 不中断，`wrangler.jsonc` 中暂保留服务名 `navix`（见 `docs/DECISIONS.md` D-017）。
+> 仓库已由 `miozen/Navix` 更名为 `miozen/nexnav`，`wrangler.jsonc` 中的 Worker 服务名已统一为 `nexnav`（preview 环境为 `nexnav-preview`）；生产 KV 复用既有 `Navix` KV Namespace（保留原 ID、`NAV_DB` 绑定与数据不变，见 `docs/DECISIONS.md` D-017）。
 
 KV namespace ID 不是访问凭据（访问 KV 仍需 API token / Worker binding 权限），按 Cloudflare 惯例写在仓库里即可。`env.preview` 命名环境未写 ID，部署时会由平台自动创建独立 namespace（仅供 CLI 演练；Git 集成的 PR Preview 走顶层生产配置）。
 

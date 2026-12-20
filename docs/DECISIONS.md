@@ -173,5 +173,5 @@
   - 产品配色：主色 `#818CF8`（极光靛蓝，深色按钮配套 `#6366F1`），辅助色 `#2DD4BF`（星海青，配套 `#14B8A6`）。
   - 图标资源：以 `public/favicon.svg` 为主标识，同源生成多尺寸 `public/favicon.ico`（16/32/64px）；左上角设置入口按钮直接采用网站标识。
 - **UI 改造范围**：收口 `public/assets/css/app.css` 公共 `--nex-*` 设计令牌；统一深色与浅色模式下设置面板、弹窗模态框、搜索框、导航卡片、焦点态与时钟渐变风格；暗黑模式下为外部站点图标增加柔白圆角底托，解决纯黑剪影图标对比度不足问题；保留现有简洁页面布局。
-- **部署与数据兼容性**：保留现有 KV Namespace ID、`NAV_DB` 绑定、`site_config` / `admin_auth` 键、内置默认密码 `navix666`、API 路径与本地缓存键；已保存在 KV 中的自定义站点标题与页脚不被覆盖。为避免触发新建 Cloudflare Worker 服务导致生产域名与 `SESSION_SECRET` 中断，暂保留 `wrangler.jsonc` 中的 Worker 服务名 `navix` / `navix-preview`。
+- **部署与数据兼容性**：保留现有 KV Namespace（名称 `Navix`、ID `e20a2207b12549a7abe68eb7ce272b24`）、`NAV_DB` 绑定、`site_config` / `admin_auth` 键、内置默认密码 `navix666`、API 路径与本地缓存键；已保存在 KV 中的自定义站点标题与页脚不被覆盖。`wrangler.jsonc` 中的 Worker 服务名已统一为 `nexnav`（`env.preview` 为 `nexnav-preview`），Cloudflare 控制台中的生产 Worker 重命名由人工手动完成，不新建或迁移既有 KV/Secret/域名资源。
 - **依据**：用户下达的 NexNav 家族化品牌及 UI 升级任务（2026-12-20）；延续 D-001、D-009、D-014、D-015、D-016。
