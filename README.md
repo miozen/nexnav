@@ -1,4 +1,4 @@
-# Navix — 智能多功能响应式网址导航
+# NexNav — 智能多功能响应式网址导航
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
@@ -22,7 +22,8 @@
 ```
 public/                 静态站点（唯一公开目录）
   index.html            页面结构
-  favicon.ico           站点图标
+  favicon.svg           NexNav 家族化 SVG 主标识
+  favicon.ico           多尺寸兼容站点图标（16/32/64px）
   assets/css/app.css    样式
   assets/js/            原生 ES Modules（core/ + features/）
 src/
@@ -51,7 +52,9 @@ wrangler.jsonc           Worker、静态目录、KV 绑定与三环境配置
 
 ### 2. 创建 KV 并填入 ID
 
-在 **Workers & Pages → KV → Create a namespace** 创建一个 KV（本仓库配置名为 `Navix`）。把它的 ID 填入 `wrangler.jsonc` 顶层 `kv_namespaces` 的 `id` 字段。
+在 **Workers & Pages → KV → Create a namespace** 创建一个 KV（本仓库生产配置复用既有 `Navix` KV）。把它的 ID 填入 `wrangler.jsonc` 顶层 `kv_namespaces` 的 `id` 字段。
+
+> 仓库已由 `miozen/Navix` 更名为 `miozen/nexnav`。为保护既有生产 Worker、自定义域名与 `SESSION_SECRET` 不中断，`wrangler.jsonc` 中暂保留服务名 `navix`（见 `docs/DECISIONS.md` D-017）。
 
 KV namespace ID 不是访问凭据（访问 KV 仍需 API token / Worker binding 权限），按 Cloudflare 惯例写在仓库里即可。`env.preview` 命名环境未写 ID，部署时会由平台自动创建独立 namespace（仅供 CLI 演练；Git 集成的 PR Preview 走顶层生产配置）。
 

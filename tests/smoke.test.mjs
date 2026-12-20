@@ -26,8 +26,11 @@ test('页面无内联脚本与样式，入口引用有效', () => {
   assert.ok(existsSync(join(PUBLIC, 'assets/css/app.css')));
   assert.ok(existsSync(join(PUBLIC, 'assets/js/main.js')));
   assert.ok(existsSync(join(PUBLIC, 'ads.txt')));
+  assert.ok(existsSync(join(PUBLIC, 'favicon.svg')));
   assert.ok(existsSync(join(PUBLIC, 'favicon.ico')));
+  assert.match(HTML, /<link[^>]+rel="icon"[^>]+type="image\/svg\+xml"[^>]+href="\/favicon\.svg"/);
   assert.match(HTML, /<link[^>]+rel="icon"[^>]+href="\/favicon\.ico"/);
+  assert.match(HTML, /NexNav/);
   assert.equal(existsSync(join(ROOT, 'index.html')), false, '根目录遗留旧版 index.html 应已清理');
 });
 

@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Mio-智能多功能响应式导航。提供高效的搜索、云端自定义网址管理、动态天气与专属壁纸等个性化功能。">
-    <meta name="keywords" content="网址导航, Mio导航, 开发者导航, 智能导航, 响应式网站, 云端同步">
+    <meta name="description" content="NexNav — 智能多功能响应式网址导航。提供高效多引擎搜索、云端自定义网址管理、动态天气与个性化主题体验。">
+    <meta name="keywords" content="NexNav, 网址导航, 开发者导航, 智能导航, 响应式导航, 云端同步">
 
-    <title id="page-title">Mio-智能多功能响应式导航</title>
+    <title id="page-title">NexNav — 智能多功能响应式导航</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" href="/favicon.ico" sizes="any">
 
     <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
@@ -24,11 +25,17 @@
 
     <!-- 个性化设置浮窗：固定在视口左上角随屏幕滚动可见，面板紧贴按钮下方展开 -->
     <div id="settings-floating" class="fixed top-5 left-5 z-[150]">
-        <button aria-label="打开设置面板" onclick="toggleThemeMenu(event)" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-400 hover:text-indigo-500 hover:scale-105 active:scale-95 transition-all shadow-lg cursor-pointer" title="打开设置面板（外观 / 站点 / 后台）">
-            <i id="theme-icon" class="fas fa-palette text-sm"></i>
+        <button aria-label="打开设置面板" onclick="toggleThemeMenu(event)" class="nex-brand-trigger w-10 h-10 rounded-[10px] flex items-center justify-center hover:scale-105 active:scale-95 transition-all cursor-pointer p-0 border-0 bg-transparent" title="NexNav 设置（外观 / 站点 / 后台）">
+            <img id="theme-icon" src="/favicon.svg" alt="NexNav" class="w-10 h-10 rounded-[10px] object-contain pointer-events-none select-none shadow-lg">
         </button>
-        <div id="theme-panel" class="absolute left-0 top-full mt-2 w-[21.25rem] max-w-[calc(100vw-2.5rem)] max-h-[75vh] overflow-y-auto bg-slate-900/95 border border-slate-700/80 rounded-2xl shadow-2xl hidden backdrop-blur-md p-4 space-y-3 z-[160]" onclick="event.stopPropagation()">
-            <div class="text-[10px] font-bold text-indigo-400 px-1 tracking-wider" data-i18n="sectionAppearance">外观 / APPEARANCE</div>
+        <div id="theme-panel" class="nex-panel absolute left-0 top-full mt-2 w-[21.25rem] max-w-[calc(100vw-2.5rem)] max-h-[75vh] overflow-y-auto bg-slate-900/95 border border-slate-700/80 rounded-2xl shadow-2xl hidden backdrop-blur-md p-4 space-y-3 z-[160]" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-1 pb-1 border-b border-slate-800/80 nex-panel-divider">
+                <div class="flex items-center gap-2">
+                    <img src="/favicon.svg" alt="NexNav" class="w-4 h-4 rounded-[4px] shrink-0">
+                    <span class="text-xs font-semibold tracking-wide text-slate-200 nex-brand-text">NexNav</span>
+                </div>
+                <span class="text-[10px] font-bold text-indigo-400 tracking-wider" data-i18n="sectionAppearance">外观 / APPEARANCE</span>
+            </div>
             <div class="text-[11px] font-bold text-slate-400 px-1" data-i18n="langTitle">语言 / Language</div>
             <div class="flex gap-2">
                 <button onclick="setLanguage('zh')" class="flex-1 py-1.5 rounded-lg bg-slate-800 text-slate-200 text-xs text-center hover:bg-slate-700 transition-colors cursor-pointer">中文</button>
@@ -46,15 +53,15 @@
                 <div class="space-y-1.5 px-1">
                     <label class="text-[11px] text-slate-400 font-bold" data-i18n="siteTitleLabel">站点标题</label>
                     <div class="flex gap-1.5">
-                        <input type="text" id="site-title-input" placeholder="我的导航站" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-100 focus:outline-none focus:border-indigo-500">
-                        <button onclick="applySiteSettings()" class="bg-indigo-600 text-white px-2 py-1 rounded-lg text-xs hover:bg-indigo-500 cursor-pointer shrink-0" data-i18n="applyBtn">应用</button>
+                        <input type="text" id="site-title-input" placeholder="NexNav — 智能多功能响应式导航" class="nex-input w-full bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-100 focus:outline-none focus:border-indigo-500">
+                        <button onclick="applySiteSettings()" class="nex-btn-primary bg-indigo-600 text-white px-2.5 py-1 rounded-lg text-xs hover:bg-indigo-500 cursor-pointer shrink-0" data-i18n="applyBtn">应用</button>
                     </div>
                 </div>
                 <div class="space-y-1.5 px-1">
                     <label class="text-[11px] text-slate-400 font-bold" data-i18n="footerTextLabel">页脚文字</label>
                     <div class="flex gap-1.5">
-                        <input type="text" id="footer-text-input" placeholder="© 2026 My Nav" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-100 focus:outline-none focus:border-indigo-500">
-                        <button onclick="applySiteSettings()" class="bg-indigo-600 text-white px-2 py-1 rounded-lg text-xs hover:bg-indigo-500 cursor-pointer shrink-0" data-i18n="applyBtn">应用</button>
+                        <input type="text" id="footer-text-input" placeholder="© 2026 NexNav" class="nex-input w-full bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-100 focus:outline-none focus:border-indigo-500">
+                        <button onclick="applySiteSettings()" class="nex-btn-primary bg-indigo-600 text-white px-2.5 py-1 rounded-lg text-xs hover:bg-indigo-500 cursor-pointer shrink-0" data-i18n="applyBtn">应用</button>
                     </div>
                 </div>
                 <div class="space-y-1.5 px-1 border-t border-slate-800 pt-2">
@@ -97,7 +104,7 @@
 
         <!-- 时间与问候语组件 -->
         <div id="hero-header" class="text-center mb-10 animate-fade-in">
-            <h1 id="clock" class="text-5xl lg:text-7xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 mb-2">00:00:00</h1>
+            <h1 id="clock" class="text-5xl lg:text-7xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-sky-400 to-teal-300 mb-2">00:00:00</h1>
             <div class="flex items-center justify-center space-x-3 text-sm md:text-base font-medium tracking-wide opacity-90">
                 <span id="greeting" class="text-indigo-400">正在筹备问候语...</span>
                 <span class="opacity-30">|</span>
@@ -152,14 +159,15 @@
             </div>
         </div>
 
-        <footer id="admin-trigger" onclick="handleAdminTrigger()" class="text-slate-500 text-xs mt-4 cursor-pointer select-none tracking-wide hover:text-indigo-400/70 transition-colors" title="后台入口：点击登录 / 退出 (Click to login / logout)">
-            <span data-i18n="footerText">&copy; 2026 Mio-智能生态导航 · Powered by Cloudflare</span> <span id="cloud-save-status" class="ml-1 text-[10px] hidden"></span> <span id="admin-badge" class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-400 font-bold hidden" data-i18n="adminBadge">已登入</span>
+        <footer id="admin-trigger" onclick="handleAdminTrigger()" class="text-slate-500 text-xs mt-4 cursor-pointer select-none tracking-wide hover:text-indigo-400/80 transition-colors flex items-center justify-center flex-wrap gap-x-1" title="后台入口：点击登录 / 退出 (Click to login / logout)">
+            <img src="/favicon.svg" alt="" aria-hidden="true" class="w-3.5 h-3.5 rounded-[3px] opacity-85 mr-0.5 shrink-0">
+            <span data-i18n="footerText">&copy; 2026 NexNav · Powered by Cloudflare</span> <span id="cloud-save-status" class="ml-1 text-[10px] hidden"></span> <span id="admin-badge" class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-400 font-bold hidden" data-i18n="adminBadge">已登入</span>
         </footer>
     </div>
 
     <!-- 弹窗模态框 -->
     <div id="modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm hidden flex items-center justify-center p-4 z-[300]" onclick="closeModalOnBlank(event)">
-        <form class="bg-slate-900 border border-slate-700/80 p-6 rounded-2xl w-full max-w-sm shadow-2xl text-slate-100" onclick="event.stopPropagation()" onsubmit="event.preventDefault(); saveActiveLink();">
+        <form class="nex-modal-card bg-slate-900 border border-slate-700/80 p-6 rounded-2xl w-full max-w-sm shadow-2xl text-slate-100" onclick="event.stopPropagation()" onsubmit="event.preventDefault(); saveActiveLink();">
             <h4 id="modal-title" class="text-md font-semibold text-slate-200 mb-4 flex items-center"><i class="fas fa-link mr-2 text-indigo-400"></i><span id="modal-title-text">添加网址</span></h4>
             <div class="space-y-4 mb-6">
                 <div>
@@ -180,7 +188,7 @@
 
     <!-- 管理员密码安全弹窗（登录 / 改密旧密码确认复用） -->
     <div id="auth-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm hidden flex items-center justify-center p-4 z-[310]" onclick="closeAuthModalOnBlank(event)">
-        <form class="bg-slate-900 border border-slate-700/80 p-6 rounded-2xl w-full max-w-sm shadow-2xl text-slate-100" onclick="event.stopPropagation()" onsubmit="event.preventDefault(); submitAuthModal();">
+        <form class="nex-modal-card bg-slate-900 border border-slate-700/80 p-6 rounded-2xl w-full max-w-sm shadow-2xl text-slate-100" onclick="event.stopPropagation()" onsubmit="event.preventDefault(); submitAuthModal();">
             <h4 class="text-md font-semibold text-slate-200 mb-4 flex items-center">
                 <i class="fas fa-lock mr-2 text-indigo-400"></i>
                 <span id="auth-modal-title">管理员验证</span>

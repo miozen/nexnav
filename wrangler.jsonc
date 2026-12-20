@@ -7,6 +7,7 @@
   // KV namespace ID 不是访问凭据（访问需 API token/binding 权限），按 Cloudflare 惯例写在仓库中。
   // 顶层 = 生产环境，绑定预先创建的 "Navix" KV；env.preview 不写 id，部署时由平台自动创建独立 namespace。
   // SESSION_SECRET 以 Worker Secret 注入，管理员哈希存 KV admin_auth 键，均不进仓库。
+  // 产品已更名为 NexNav；为保护既有生产 Worker、自定义域名与 SESSION_SECRET 不中断，暂保留 Worker 服务名 "navix"。
   "name": "navix",
   "main": "src/worker.mjs",
   "compatibility_date": "2026-11-23",

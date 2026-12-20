@@ -2,42 +2,35 @@
 
 > 仅保存恢复开发所需的最小状态。架构见 [`ARCHITECTURE.md`](ARCHITECTURE.md)，决策见 [`DECISIONS.md`](DECISIONS.md)，阶段计划见 [`CURRENT_PLAN.md`](CURRENT_PLAN.md)。
 
-- **Last Updated**：2026-11-25 09:30 GMT+8
+- **Last Updated**：2026-12-20 16:40 GMT+8
 - **Current Branch**：`dev`
-- **Remote**：远端名以各机 `git remote -v` 为准；本机为 `origin`、部分机器为 `navix`，均指向 `https://github.com/miozen/Navix.git`
-- **HEAD / Last Commit**：以 `git rev-parse HEAD` 为准；`main` 远端为 `7efe37d`（Merge PR #4）
-- **Local vs Remote**：`origin/main` = `7efe37d`（PR #1 ～ #4 均已合并上线）。`dev` 已完成 6 项债务清理与重构并同步推送 `origin/dev`，待合并到 `main`
-- **Working Tree**：工作区干净
-- **Current Phase**：P0 ～ P3 全部完成；PR #1 ～ #4 均已合并上线；6 项债务清理已在 `dev` 完成并验证
-- **Current Task**：创建并合并 `dev → main` PR（PR #5）后进行线上显示验证
+- **Remote**：远端名以各机 `git remote -v` 为准；本机为 `origin`，指向 `https://github.com/miozen/nexnav.git`（原 `miozen/Navix` 已就地重命名）
+- **HEAD / Last Commit**：以 `git rev-parse HEAD` 为准（本次 NexNav 家族化升级提交后同步推送 `origin/dev` 并通过 PR 合并至 `origin/main`）
+- **Local vs Remote**：提交推送并合并 PR 后，本地 `dev` / `main` 与 `origin/dev` / `origin/main` 保持完全同步
+- **Working Tree**：提交后保持工作区干净
+- **Current Phase**：P0 ～ P3 全部完成；D-017 NexNav 家族化品牌及 UI 升级已完成验收并合并至 `main`
+- **Current Task**：无进行中开发任务；待核验 Cloudflare Workers 生产部署与线上显示
 - **Last Completed**：
-  - PR #1 ～ #4 均已合并上线（当前 `origin/main` = `7efe37d`）。
-  - 本轮 6 项债务任务已在 `dev` 完成实施并验证：
-    1. 删除仓库根目录废弃旧版 `index.html`（`git rm index.html`），同步更新 `README.md`。
-    2. 新增 `public/favicon.ico` 并在 `public/index.html` 引用，消除 404 回退。
-    3. 桌面端设置面板 `#theme-panel` 由 `w-64`（256px）加宽至 `w-[21.25rem]`（340px），移动端保持 `calc(100vw - 2.5rem)` 自适应。
-    4. 新增带遮罩的 `#auth-modal` 密码输入模态框，登录（`triggerAdminLogin`）与修改密码旧密码确认（`updateAdminPwd`）均复用该模态框，移除原生明文 `prompt()`。
-    5. 后端新增只读 `GET /api/session`，前端首屏在本地存在登录态时静默探活，会话失效时自动清理本地状态回归只读态。
-    6. 将 `public/assets/js/app.js` 真实下沉模块化至 `core/utils.js`、`core/state.js`、`core/i18n.js`、`core/api.js` 与 `features/*`，`main.js` 通过 `hooks` 解耦循环依赖，`app.js` 精简为兼容聚合入口。
-    7. 补齐友链图标与设置按钮跟随视口悬浮，并优化图标三级回退顺序：移除 `unavatar.io`，改为「目标站点 `<origin>/favicon.ico` → `icons.duckduckgo.com/ip3/<host>.ico`（仅公网）→ 首字符圆标」三级回退（含 `naturalWidth === 0` 校验，避免未收录站点被 DuckDuckGo 默认 `>` 占位图截胡）；移除 `#settings-floating` 冲突的 `relative` 类使 `fixed` 生效。
+  - GitHub 仓库 `miozen/Navix` 已就地重命名为 `miozen/nexnav`，本地 `origin` 已更新并验证连通。
+  - 新增 `public/favicon.svg`（Nex 体系一极客切角光轨 + 双色指南针菱形，`#818CF8` / `#2DD4BF`）并同源生成多尺寸 `public/favicon.ico`（16/32/64px），左上角设置按钮改用无外框网站标识，暗黑模式外部站点图标增加柔白底托。
+  - 完成 `public/index.html`、`public/assets/js/core/i18n.js`、`public/assets/css/app.css`、`tests/smoke.test.mjs`、`wrangler.jsonc`（仅注释）、`README.md`、`AGENTS.md` 与核心文档的增量更新。
+  - 本地隔离预览完成视觉与交互验收（0 报错），自动化测试 43/43 全部通过。
 - **Validation Performed**：
-  - `node --test tests/*.test.mjs`：43/43 全部通过（含新增 `GET /api/session` 集成测试与 6 项冒烟测试）
-  - 全部 `src/`、`scripts/`、`tests/`（`.mjs`）与 `public/assets/js/`（`.js`）语法检查 `node --check` 通过（WSL Node v22.23.4）
-  - 明文凭据扫描清零；`git diff --check` 通过
+  - `node --test tests/*.test.mjs`：43/43 全部通过
+  - 全量 `src/` 与 `public/assets/js/` 语法检查 `node --check` 通过
+  - `git diff --check` 通过
+  - 本地隔离预览（Mock KV）完成方案 A 标识、无外框左上角标识按钮、暗黑模式图标柔白底托、桌面深/浅色、设置面板、登录弹窗、搜索引擎切换、390×844 移动端响应式验证
 - **Validation Pending**：
-  - 合并 PR #5 到 `main` 后的线上显示与端到端验证（`favicon.ico`、设置面板宽度、登录/改密遮罩模态框、会话探活、全站模块交互）
+  - 在 Cloudflare Workers 后台核验 GitHub 仓库重命名为 `miozen/nexnav` 后的 Git 集成绑定与生产部署结果
 - **Known Issues / Blockers**：
-  - `SESSION_SECRET` 需通过 Cloudflare 后台 Secret 配置；生产 KV ID 已写入 `wrangler.jsonc`（`e20a2207b12549a7abe68eb7ce272b24`）。
+  - 为保护既有生产 Worker、自定义域名与 `SESSION_SECRET` 不中断，`wrangler.jsonc` 暂保留服务名 `navix` / `navix-preview` 与原 KV ID（`e20a2207b12549a7abe68eb7ce272b24`）。
   - 管理员密码：内置默认 `navix666`，首次登录必须改密，改密后写入 KV `admin_auth`；旧密码 `admin888` 不得复用（D-015）。
   - 版本检测仅为尽力而为提示；会话失效受 KV 最终一致性影响。
-  - 回退目标必须是已修复漏洞的 `main` 提交（当前 `7efe37d`），不得回退到 Pages 旧版。
-  - Git 集成已在 Cloudflare 后台配置完成，后续 push/合并到 `main` 自动部署。
+  - 回退目标必须是已修复漏洞的 `main` 提交，不得回退到 Pages 旧版。
 - **Exact Next Action**：
-  1. 在 GitHub 创建并合并 `dev → main` Pull Request（PR #5）：
-     - PR 创建链接：https://github.com/miozen/Navix/compare/main...dev?expand=1
-     - 建议标题：`refactor: clean up legacy index, add favicon, auth modal, session probe and modularize js`
-  2. 合并后 Cloudflare Git 集成自动部署；在线按 `tests/regression.md` 执行显示与功能验证（含 `favicon.ico`、340px 设置面板、遮罩密码弹窗、会话探活、各功能模块）。
-- **Cross-machine Ready**：`YES`（以 `origin/dev` 或 `origin/main` 为接力点）
+  1. 在 Cloudflare Workers 后台确认 GitHub 仓库 `miozen/nexnav` 自动部署已触发并成功上线。
+  2. 访问线上生产地址抽查新标识、深浅色主题、设置面板与既有配置兼容性。
+- **Cross-machine Ready**：`YES`（以 `origin/dev` 或 `origin/main` 为接力点；其他开发机需执行 `git remote set-url origin https://github.com/miozen/nexnav.git`）
 
 ## 稳定恢复清单
 
