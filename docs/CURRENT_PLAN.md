@@ -55,11 +55,11 @@
   2. 新增 Nex 体系一「极客切角光轨」主标识 `public/favicon.svg`（主色 `#818CF8`、辅色 `#2DD4BF`、双色指南针菱形），同源生成多尺寸 `public/favicon.ico`（16/32/64px），左上角设置入口按钮改用无外框网站标识。
   3. 更新 `public/index.html`、`public/assets/js/core/i18n.js` 默认品牌文案与元信息为 NexNav（不覆盖 KV 已有自定义配置）。
   4. 收口 `public/assets/css/app.css` 公共 `--nex-*` 变量，统一深色与浅色模式下设置面板、弹窗模态框、搜索框、卡片与焦点态视觉体验，并为暗黑模式外部站点图标增加柔白圆角底托。
-  5. 保留 `wrangler.jsonc` 原 Worker 名 `navix` / `navix-preview`、KV ID 与 `NAV_DB` 绑定以保护生产部署不中断。
+  5. `wrangler.jsonc` 中的 Worker 服务名已统一为 `nexnav` / `nexnav-preview`（保留既有 KV Namespace ID、`NAV_DB` 绑定与生产数据不变，Cloudflare 控制台生产 Worker 重命名由人工手动完成）。
 
 ## In Progress
 
-无；NexNav 家族化品牌及 UI 升级已完成人工验收，提交 `dev` 并通过 PR 合并至 `main`。
+无；项目内部命名统一（`wrangler.jsonc` Worker 名称统一为 `nexnav` / `nexnav-preview` 及文档增量更新）已完成验收并准备提交推送。
 
 ## Remaining
 

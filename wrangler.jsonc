@@ -5,10 +5,10 @@
   //   production  = 顶层默认环境，合并到 main 后由 Workers Git 集成自动部署。
   //   env.preview = 供 CLI 手动演练（npm exec wrangler deploy --env preview）。
   // KV namespace ID 不是访问凭据（访问需 API token/binding 权限），按 Cloudflare 惯例写在仓库中。
-  // 顶层 = 生产环境，绑定预先创建的 "Navix" KV；env.preview 不写 id，部署时由平台自动创建独立 namespace。
+  // 顶层 = 生产环境，绑定预先创建的既有 "Navix" KV（保留 ID 与数据不变）；env.preview 不写 id，部署时由平台自动创建独立 namespace。
   // SESSION_SECRET 以 Worker Secret 注入，管理员哈希存 KV admin_auth 键，均不进仓库。
-  // 产品已更名为 NexNav；为保护既有生产 Worker、自定义域名与 SESSION_SECRET 不中断，暂保留 Worker 服务名 "navix"。
-  "name": "navix",
+  // Worker 服务名已统一为 "nexnav"（Cloudflare 控制台生产 Worker 重命名由人工手动配合完成）。
+  "name": "nexnav",
   "main": "src/worker.mjs",
   "compatibility_date": "2026-11-23",
   "assets": {
@@ -26,7 +26,7 @@
   },
   "env": {
     "preview": {
-      "name": "navix-preview",
+      "name": "nexnav-preview",
       "kv_namespaces": [
         {
           "binding": "NAV_DB"
