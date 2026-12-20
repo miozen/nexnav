@@ -49,10 +49,17 @@
   5. 首屏会话主动探活：后端新增只读 `GET /api/session`，前端仅在本地有登录标记时静默探活，会话失效时自动回归只读态，避免“伪登录”。
   6. 前端模块真实下沉：将 `public/assets/js/app.js` 1244 行实现下沉至 `core/utils.js`、`core/state.js`、`core/i18n.js`、`core/api.js` 与 `features/*`，`main.js` 通过生命周期回调解耦循环依赖，`app.js` 仅作兼容重导出。
   7. 友链图标、设置面板视口悬浮与三级图标回退：抽出 `buildLinkIconHtml` 公共函数为友情链接补充站点图标，针对 `unavatar.io` 25 次限流与 DuckDuckGo 默认占位图问题，改为「目标站点 `<origin>/favicon.ico` → DuckDuckGo 图标服务（仅公网）→ 首字符圆标」三级回退（含 `naturalWidth === 0` 校验）；移除 `public/index.html` 中 `#settings-floating` 冲突的 `relative` 类，使设置按钮真正跟随视口左上角悬浮。测试 43/43 全部通过。
+- **PR #5 ～ #8 已合并上线**（`origin/main` = `cb24b3b`）。
+- **NexNav 家族化品牌及 UI 升级（D-017，已完成验收并合并上线）**：
+  1. 原仓库 `miozen/Navix` 已通过 GitHub CLI 就地重命名为 `miozen/nexnav`，本地 `origin` 已更新为 `https://github.com/miozen/nexnav.git`。
+  2. 新增 Nex 体系一「极客切角光轨」主标识 `public/favicon.svg`（主色 `#818CF8`、辅色 `#2DD4BF`、双色指南针菱形），同源生成多尺寸 `public/favicon.ico`（16/32/64px），左上角设置入口按钮改用无外框网站标识。
+  3. 更新 `public/index.html`、`public/assets/js/core/i18n.js` 默认品牌文案与元信息为 NexNav（不覆盖 KV 已有自定义配置）。
+  4. 收口 `public/assets/css/app.css` 公共 `--nex-*` 变量，统一深色与浅色模式下设置面板、弹窗模态框、搜索框、卡片与焦点态视觉体验，并为暗黑模式外部站点图标增加柔白圆角底托。
+  5. 保留 `wrangler.jsonc` 原 Worker 名 `navix` / `navix-preview`、KV ID 与 `NAV_DB` 绑定以保护生产部署不中断。
 
 ## In Progress
 
-本轮 6 项债务任务已在 `dev` 完成实现与本地验证（43/43 全部通过），推送到 `origin/dev` 后待创建 `dev → main` PR 合并上线并做线上验证。合并方式必须走 GitHub PR，不直接推送 `main`（D-014）。
+无；NexNav 家族化品牌及 UI 升级已完成人工验收，提交 `dev` 并通过 PR 合并至 `main`。
 
 ## Remaining
 
@@ -114,7 +121,8 @@
 - 第一批修复验证：`node --check` 覆盖 app.js/main.js/widgets.js/admin.js 通过；`node --test` 41/41（新增 engines:null 容错用例）、冒烟 5/5 通过；`git diff --check` 通过。
 - 第二批 UI/交互验证：`node --check` 覆盖 app.js/main.js/widgets.js 通过；`node --test` 41/41、冒烟 5/5 通过；`git diff --check` 通过；编辑按钮 bug 根因（data-i18n 选择器被改）已定位并修复。
 - 6 项债务任务验证（2026-11-25，WSL Node v22.23.4）：`node --check` 覆盖全部 `.mjs` 与 `public/assets/js/**/*.js` 通过；`node --test tests/*.test.mjs` 43/43 通过（含新增 `GET /api/session` 集成用例与 6 项冒烟用例）；明文凭据扫描清零；`git diff --check` 通过。
-- 未执行：合并到 `main` 后的线上浏览器端到端显示验证（需 PR 合并后执行）。
+- NexNav 家族化升级验证（2026-12-20）：`node --test tests/*.test.mjs` 43/43 通过；全量 JS/MJS `node --check` 通过；`git diff --check` 通过；本地隔离预览（Mock KV，不触碰生产数据）完成方案 A 标识、无外框左上角标识按钮、暗黑模式图标柔白底托、桌面深/浅色、设置面板、登录弹窗、搜索引擎切换与 390×844 移动端响应式验证，0 控制台报错、0 网络失败。
+- 待核验：Cloudflare Workers 后台 Git 集成对重命名后仓库 `miozen/nexnav` 的自动部署触发情况。
 
 ## Blockers
 

@@ -4,7 +4,7 @@
 
 ## 1. 项目定位与技术栈
 
-- **定位**：静态优先的单页网址导航站，通过 Cloudflare Workers + Static Assets + KV 提供云端配置同步。
+- **定位**：NexNav — 静态优先的单页网址导航站，通过 Cloudflare Workers + Static Assets + KV 提供云端配置同步。
 - **前端**：原生 HTML / CSS / ES Modules，无框架、无构建。页面壳在 `public/index.html`，样式在 `public/assets/css/app.css`，逻辑在 `public/assets/js/`。
 - **后端**：Cloudflare Worker 入口 `src/worker.mjs`，只处理 `/api/*`；其余请求由 Static Assets 提供。
 - **存储**：Cloudflare KV，绑定变量 `NAV_DB`；公开配置键 `site_config`，私有管理员凭据键 `admin_auth`。
@@ -44,7 +44,7 @@
 
 ### 3.4 公开边界
 
-只有 `public/` 被 Static Assets 发布（含 `index.html`、`favicon.ico`、`ads.txt`、`assets/`）；`src/`、`docs/`、`tests/`、`wrangler.jsonc` 不公开。`GET /api/config` 不返回任何凭据。`/api/links` 已关闭。
+只有 `public/` 被 Static Assets 发布（含 `index.html`、`favicon.svg`、`favicon.ico`、`ads.txt`、`assets/`）；`src/`、`docs/`、`tests/`、`wrangler.jsonc` 不公开。`GET /api/config` 不返回任何凭据。`/api/links` 已关闭。
 
 ## 4. 持久化与数据流
 
